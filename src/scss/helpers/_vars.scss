@@ -1,0 +1,27 @@
+// common settings
+$fontSize: 20px;
+$lineHeight: 1;
+$transition: .2s ease-in-out;
+
+// fonts
+@import url('https://fonts.googleapis.com/css2?family=Mulish:wght@200;300;400;500;600;700;800;900;1000&display=swap');
+$fontMain: 'Aleg', sans-serif, arial;
+
+// colors
+$mainColor: #0F0F10;
+$darkblue: #0D2839;
+$white: #fff;
+$gray: #C4C4C4;
+$blue: #0EBAB9;
+$grayone: #8E8E8E;
+$graytwo: #565D62;
+
+
+// Settings
+$desktop-xl: 1280;
+$desktop: 1200;
+$laptop: 992;
+$tablet: 768;
+$mobile-hr: 576;
+$mobile: 320;
+$desktop-vh: 750;

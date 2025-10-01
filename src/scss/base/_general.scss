@@ -1,0 +1,237 @@
+@use "sass:map";
+
+html {
+	max-width: 100%;
+	position: relative;
+	scroll-behavior: smooth;
+
+	@include tablet {
+		overflow-x: hidden;
+	}
+}
+
+*,
+*::before,
+*::after {
+	box-sizing: border-box;
+	padding: 0;
+	margin: 0;
+	outline: none;
+}
+
+body {
+	font-family: $fontMain;
+	font-size: $fontSize;
+	color: $mainColor;
+	min-height: 100vh;
+	line-height: normal;
+}
+
+a {
+	display: inline-block;
+	outline: none;
+	text-decoration: none;
+	color: currentColor;
+	cursor: pointer;
+	transition: $transition;
+}
+
+p {
+	margin: 0;
+}
+
+svg {
+	display: block;
+	flex: 0 0 auto;
+	// fill: currentColor;
+}
+
+img {
+	vertical-align: top;
+	max-width: 100%;
+	user-select: none;
+	object-fit: cover;
+}
+
+button {
+	background-color: transparent;
+	outline: none;
+	border: none;
+	cursor: pointer;
+	font-family: $fontMain;
+
+	&:not([disabled]):hover,
+	&:not([disabled]):focus,
+	&:not([disabled]):active {
+		box-shadow: none;
+		outline: none;
+	}
+}
+
+ul, li {
+	list-style: none;
+}
+
+input, textarea {
+	outline: none;
+	font-family: $fontMain;
+}
+
+h1, h2, h3, h4, h5, h6 {
+	margin: 0;
+}
+
+body {
+	position: relative;
+
+	&::before {
+		content: '';
+		position: absolute;
+		left: 0;
+		top: 0;
+		width: 100%;
+		height: 100%;
+		background-color: rgba(16, 16, 16, .6);
+		opacity: 0;
+		z-index: 9;
+		pointer-events: none;
+		transition: $transition;
+	}
+
+	@include laptop {
+		overflow-x: hidden;
+	}
+}
+body.shadow {
+	&::before {
+		opacity: 1;
+	}
+}
+
+.breadcrumbs {
+	display: flex;
+	align-items: center;
+	gap: 8px;
+	margin-top: 40px;
+	margin-bottom: 30px;
+	
+	@include tablet {
+		overflow: scroll;
+	}
+
+	a {
+		position: relative;
+		transition: $transition;
+
+		@include tablet {
+			min-width: max-content;
+		}
+
+		@include mobile {
+			font-size: 10px;
+		}
+
+		&::after {
+			content: '—';
+			padding-left: 8px;
+			color: #8A8A8A;
+		}
+		&:hover {
+			// color: $red;
+		}
+	}
+	p {
+		color: #8A8A8A;
+
+		@include tablet {
+			min-width: max-content;
+		}
+
+		@include mobile {
+			font-size: 10px;
+		}
+	}
+
+	&:has(+ .collection_page__main) {
+		margin-bottom: 30px;
+	}
+}
+
+.section_titles {
+	display: flex;
+	justify-content: space-between;
+	align-items: center;
+	margin-bottom: 60px;
+
+	@include mobile-hr {
+		margin-bottom: 30px;
+	}
+
+	&__title {
+		font-weight: 600;
+		font-size: 34px;
+
+		@include tablet {
+			font-size: 30px;
+		}
+		@include mobile-hr {
+			font-size: 24px;
+		}
+	}
+	&__link {
+		display: flex;
+		gap: 10px;
+		align-items: center;
+
+		@include mobile-hr {
+			display: none;
+		}
+
+		p {
+			font-size: 14px;
+			font-weight: 600;
+			// color: $red;
+			transition: $transition;
+		}
+		&--img {
+			// background-color: $red;
+			display: flex;
+			align-items: center;
+			justify-content: center;
+			transition: $transition;
+			width: 33px;
+			height: 33px;
+			border-radius: 100%;
+
+			svg {
+				transform: rotate(180deg);
+				width: 12px;
+				fill: #fff;
+			}
+		}
+
+		&:hover {
+			p {
+				// color: $darkred;
+			}
+			.section_titles__link--img {
+				// background-color: $darkred;
+			}
+		}
+	}
+
+	&:has(+ .hit_sales_tab) {
+		margin-bottom: 20px;
+
+		@include mobile {
+			margin-bottom: 0;
+		}
+	}
+}
+
+.page_title {
+	font-size: 35px;
+	font-weight: 600;
+	margin-bottom: 40px;
+	max-width: 908px;
+}
